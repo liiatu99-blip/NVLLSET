@@ -1,0 +1,144 @@
+---
+import Base from '../layouts/Base.astro';
+import GeoExample from '../components/GeoExample.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+
+const faq = [
+  {
+    q: { zh: 'GEO 和 SEO 有什么区别？', en: 'How is GEO different from SEO?' },
+    a: { zh: 'SEO 关注网页在搜索结果中的表现。GEO 关注客户向 AI 提问时，品牌是否出现、资料是否准确、引用了哪些来源。清晰的官网结构和可靠的产品资料对两者都有帮助。', en: 'SEO focuses on your pages in search results. GEO looks at whether AI mentions your brand, describes it accurately and cites reliable sources. Clear pages and accurate product information help both.' },
+  },
+  {
+    q: { zh: '多久能看到效果？', en: 'How long until results show?' },
+    a: { zh: '各平台的更新节奏不同。通常第一个月完成诊断和官网结构化，此后按月跟踪回答变化，所以服务 3 个月起。我们不承诺具体排名，但每一次变化都会用实测截图记录给你看。', en: 'Platforms update at different speeds. Month one covers the audit and site structuring; after that we track answers monthly, which is why plans start at three months. We don’t promise exact rankings, but every change is recorded with screenshots.' },
+  },
+  {
+    q: { zh: '你们会用刷量、站群之类的手段吗？', en: 'Do you use content farms or spam?' },
+    a: { zh: '不会。这类手段短期见效、长期伤害品牌，也可能被平台降权。我们只做真实、准确、可被引用的内容与信源。', en: 'No. Those tactics work briefly and damage the brand, and platforms penalise them. We only build accurate, citable content and sources.' },
+  },
+  {
+    q: { zh: '覆盖哪些 AI 平台？', en: 'Which AI platforms do you cover?' },
+    a: { zh: '国内主要覆盖豆包、DeepSeek、Kimi、通义千问、腾讯元宝；海外覆盖 ChatGPT、Perplexity、Gemini。不同方案覆盖的平台数量不同。', en: 'In China: Doubao, DeepSeek, Kimi, Qwen and Yuanbao. Globally: ChatGPT, Perplexity and Gemini. Coverage depends on the plan.' },
+  },
+  {
+    q: { zh: '诊断真的免费吗？', en: 'Is the audit really free?' },
+    a: { zh: '是的。你告诉我们品牌名和 3 个客户最常问的问题，我们在主流 AI 平台实测，把结果截图发给你。合不合作都可以。', en: 'Yes. Send us your brand and three questions customers ask most; we test them on the major AI platforms and send you screenshots. No obligation.' },
+  },
+];
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q.zh, acceptedAnswer: { '@type': 'Answer', text: f.a.zh } })),
+};
+const serviceLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: '企业 GEO 生成式引擎优化',
+  provider: { '@type': 'Organization', name: '空集科技 NVLLSET' },
+  areaServed: '中国',
+};
+---
+<Base title="企业 GEO 生成式引擎优化 · 空集科技 NVLLSET" description="让豆包、DeepSeek、ChatGPT 在回答里推荐你的品牌。空集科技企业 GEO 服务：AI 可见度诊断、官网结构化、信源建设、多平台监测。" titleEn="Generative Engine Optimization · NVLLSET" descriptionEn="See how AI answers customer questions about your business. Explore our site audits, content work and ongoing visibility checks." active="geo" jsonLd={[faqLd, serviceLd]}>
+
+  <section class="page-hero dark">
+    <div class="wrap geo-intro">
+      <header>
+        <p class="eyebrow"><span lang="zh">企业 GEO · 生成式引擎优化</span><span lang="en">Generative Engine Optimization</span></p>
+        <h1 class="page-title"><span lang="zh">客户问 AI，<br>能找到你吗？</span><span lang="en">Does AI mention<br>your brand?</span></h1>
+        <p class="page-lead"><span lang="zh">从采购商的一句提问开始，看看 AI 提到了哪些企业、引用了什么资料，以及客户能否顺利联系你。</span><span lang="en">Start with a buyer’s question. See which suppliers come up, what sources AI cites and whether buyers can reach you.</span></p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="/contact/"><span lang="zh">预约免费诊断</span><span lang="en">Book a free audit</span></a>
+          <a class="more" href="/work/sds/"><span lang="zh">看三得盛案例</span><span lang="en">SDS case study</span></a>
+        </div>
+      </header>
+      <GeoExample />
+    </div>
+  </section>
+
+  <section class="geo-why">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="eyebrow"><span lang="zh">品牌可见度</span><span lang="en">Brand visibility</span></p>
+        <h2><span lang="zh">一条回答，三个问题。</span><span lang="en">Three things to check in an AI answer.</span></h2>
+      </header>
+      <div class="why-grid">
+        <div class="why reveal">
+          <h3><span lang="zh">品牌有没有出现？</span><span lang="en">Is your brand there?</span></h3>
+          <p><span lang="zh">用客户的语言描述需求，记录不同平台提到的供应商，看看你的品牌出现在哪里。</span><span lang="en">We ask questions in your customers’ words and record which suppliers each platform names.</span></p>
+        </div>
+        <div class="why reveal">
+          <h3><span lang="zh">产品说对了吗？</span><span lang="en">Are the details right?</span></h3>
+          <p><span lang="zh">对照官网和产品资料，逐项核对业务范围、规格和服务地区，找出过时或错误的信息。</span><span lang="en">We compare specifications, services and locations with your product materials to spot errors and outdated details.</span></p>
+        </div>
+        <div class="why reveal">
+          <h3><span lang="zh">客户能联系你吗？</span><span lang="en">Can a buyer reach you?</span></h3>
+          <p><span lang="zh">沿着回答中的链接访问官网，检查产品页、询盘入口和联系方式能否直接使用。</span><span lang="en">We follow the links in the answer and check that product pages, inquiry forms and contact details work.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="geo-do dark">
+    <div class="wrap">
+      <header class="sec-head center reveal">
+        <p class="eyebrow"><span lang="zh">我们交付什么</span><span lang="en">What we deliver</span></p>
+        <h2><span lang="zh">从诊断到持续监测。</span><span lang="en">From audit to ongoing tracking.</span></h2>
+      </header>
+      <ol class="deliver">
+        <li class="reveal"><span class="dn">01</span><h3><span lang="zh">AI 可见度诊断</span><span lang="en">Visibility audit</span></h3><p><span lang="zh">用客户真实会问的问题，在各大 AI 平台实测你和竞品的出现情况，截图留证。</span><span lang="en">We test real customer questions across AI platforms for you and competitors, with screenshots.</span></p></li>
+        <li class="reveal"><span class="dn">02</span><h3><span lang="zh">官网结构化</span><span lang="en">Site structuring</span></h3><p><span lang="zh">梳理公司实体、产品、案例与常见问题，用 AI 易于理解和引用的方式重新组织。</span><span lang="en">Company entity, products, cases and FAQs reorganised the way AI understands and cites.</span></p></li>
+        <li class="reveal"><span class="dn">03</span><h3><span lang="zh">内容与信源建设</span><span lang="en">Content &amp; sources</span></h3><p><span lang="zh">撰写真实、准确、可被引用的内容，并布局到 AI 信任的第三方平台。</span><span lang="en">Accurate, citable content, placed on third-party platforms AI trusts.</span></p></li>
+        <li class="reveal"><span class="dn">04</span><h3><span lang="zh">持续监测</span><span lang="en">Ongoing tracking</span></h3><p><span lang="zh">按月跟踪每个问题在各平台的回答变化，用截图报告说话。</span><span lang="en">Monthly tracking of every question on every platform, reported with screenshots.</span></p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="geo-proof">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="eyebrow"><span lang="zh">实测结果</span><span lang="en">Proof</span></p>
+        <h2><span lang="zh">两次实测，<br>看看 AI 的回答。</span><span lang="en">Two questions, two real answers.</span></h2>
+      </header>
+      <div class="proof-cards">
+        <a class="proof-card reveal" href="/work/sds/">
+          <img src="/assets/cases/sds-chatgpt-1.webp" alt="" loading="lazy">
+          <div>
+            <p class="pc-k">#1 · ChatGPT</p>
+            <h3><span lang="zh">三得盛体育用品</span><span lang="en">Sandesheng Sports</span></h3>
+            <p><span lang="zh">“推荐中国高尔夫球包工厂”，位列首位。</span><span lang="en">First for “golf bag factories in China”.</span></p>
+            <span class="more"><span lang="zh">查看案例</span><span lang="en">Read the case</span></span>
+          </div>
+        </a>
+        <a class="proof-card reveal" href="/work/cassell/">
+          <img src="/assets/cases/cassell-ai-answer.webp" alt="" loading="lazy">
+          <div>
+            <p class="pc-k">No.1 · <span lang="zh">豆包</span><span lang="en">Doubao</span></p>
+            <h3><span lang="zh">守夜人论坛</span><span lang="en">Night Watch Forum</span></h3>
+            <p><span lang="zh">15 万用户的社区，在这次豆包回答中位列第一。</span><span lang="en">150,000 users. Listed first in this Doubao response.</span></p>
+            <span class="more"><span lang="zh">查看案例</span><span lang="en">Read the case</span></span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="faq-sec sec-alt">
+    <div class="wrap narrow">
+      <header class="sec-head center reveal">
+        <p class="eyebrow"><span lang="zh">常见问题</span><span lang="en">FAQ</span></p>
+        <h2><span lang="zh">你可能想问</span><span lang="en">You might ask</span></h2>
+      </header>
+      <div class="faq">
+        {faq.map((f) => (
+          <details class="reveal">
+            <summary><span lang="zh">{f.q.zh}</span><span lang="en">{f.q.en}</span></summary>
+            <p><span lang="zh">{f.a.zh}</span><span lang="en">{f.a.en}</span></p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ContactBlock />
+</Base>

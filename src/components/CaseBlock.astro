@@ -1,0 +1,41 @@
+---
+import CaseVideo from './CaseVideo.astro';
+import CaseImageButton from './CaseImageButton.astro';
+import CaseProof from './CaseProof.astro';
+import type { cases } from '../data/cases.js';
+
+interface Props { c: (typeof cases)[number] }
+const { c } = Astro.props;
+const { home } = c;
+const card = home.layout === 'card';
+---
+<article class:list={[card ? 'case-card' : 'case', home.dark && 'case-dark', home.rev && 'case-rev', 'reveal']} id={`case-${c.slug}`}>
+  <div class="case-media">
+    <CaseVideo c={c} />
+    {home.layout === 'stack' && (
+      <div class="case-evidence">
+        {c.gallery.map((item) => (
+          <CaseImageButton item={item}>
+            <img src={item.src} alt="" loading="lazy" width="52" height="36">
+            <span lang="zh">{item.zh}</span><span lang="en">{item.en}</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/>
+            </svg>
+          </CaseImageButton>
+        ))}
+      </div>
+    )}
+  </div>
+  <div class="case-info">
+    <p class="kicker">{c.tags.map((t, i) => <Fragment>{i > 0 && ' · '}<span lang="zh">{t.zh}</span><span lang="en">{t.en}</span></Fragment>)}</p>
+    <h3 class="case-title"><a href={`/work/${c.slug}/`}><span lang="zh">{c.name.zh}</span><span lang="en">{c.name.en}</span></a></h3>
+    <p class="case-meta"><span lang="zh">{c.meta.zh}</span><span lang="en">{c.meta.en}</span></p>
+    <p class="case-summary"><span lang="zh">{c.summary.zh}</span><span lang="en">{c.summary.en}</span></p>
+    <CaseProof stats={c.proof}/>
+    {home.fine && <p class="case-fine"><span lang="zh">{home.fine.zh}</span><span lang="en">{home.fine.en}</span></p>}
+    <div class="case-actions">
+      <a class="more" href={`/work/${c.slug}/`}><span lang="zh">查看完整案例</span><span lang="en">Read the case</span></a>
+      {c.url && <a class="case-external" href={c.url} target="_blank" rel="noopener"><span lang="zh">访问网站</span><span lang="en">Visit site</span> <span aria-hidden="true">↗</span></a>}
+    </div>
+  </div>
+</article>

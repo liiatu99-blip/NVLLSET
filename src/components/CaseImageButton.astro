@@ -1,0 +1,23 @@
+---
+interface Props {
+  item: {
+    src: string;
+    zh: string;
+    en: string;
+    width: number;
+    height: number;
+    zoomFocus?: { x: number; y: number; width?: number };
+  };
+  class?: string;
+}
+const { item, class: className } = Astro.props;
+---
+<button
+  type="button" tabindex="0" class={className}
+  aria-haspopup="dialog" aria-controls="case-preview"
+  data-label-zh={item.zh} data-label-en={item.en}
+  data-case-image={item.src} data-ratio={item.width / item.height}
+  data-focus-x={item.zoomFocus?.x} data-focus-y={item.zoomFocus?.y} data-focus-width={item.zoomFocus?.width}
+>
+  <slot />
+</button>

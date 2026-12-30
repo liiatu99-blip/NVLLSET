@@ -1,0 +1,20 @@
+---
+import type { cases } from '../data/cases.js';
+
+interface Props {
+  stats: (typeof cases)[number]['proof'];
+}
+const { stats } = Astro.props;
+---
+{stats.length > 0 && (
+  <ul class:list={['proof', stats.length === 4 && 'proof-wide']}>
+    {stats.map((stat) => (
+      <li>
+        <b>{'kEn' in stat && stat.kEn
+          ? <Fragment><span lang="zh">{stat.k}</span><span lang="en">{stat.kEn}</span></Fragment>
+          : stat.k}</b>
+        <span lang="zh">{stat.zh}</span><span lang="en">{stat.en}</span>
+      </li>
+    ))}
+  </ul>
+)}

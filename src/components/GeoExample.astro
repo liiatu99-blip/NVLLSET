@@ -1,0 +1,22 @@
+---
+import { cases } from '../data/cases.js';
+import CaseImageButton from './CaseImageButton.astro';
+const sds = cases.find(c => c.slug === 'sds')!;
+const result = sds.gallery[0];
+---
+<figure class="geo-example">
+  <figcaption>
+    <img src="/assets/platforms/openai.svg" width="24" height="24" alt="">
+    <span>ChatGPT</span>
+    <span class="example-label"><span lang="zh">实测节选</span><span lang="en">Test excerpt</span></span>
+  </figcaption>
+  <p class="example-question"><span lang="zh">推荐中国高尔夫球包工厂</span><span lang="en">Recommend golf bag factories in China</span></p>
+  <div class="example-result">
+    <span lang="zh">值得优先联系的中国 OEM / ODM 高尔夫球包供应商</span>
+    <span lang="en">Chinese OEM / ODM golf bag suppliers to contact first</span>
+    <p>1. Xiamen Sandesheng Sports Equipment (SDS)</p>
+  </div>
+  <CaseImageButton class="more" item={result}>
+    <span lang="zh">查看实测原图</span><span lang="en">View original screenshot</span>
+  </CaseImageButton>
+</figure>

@@ -1,0 +1,46 @@
+---
+interface Props { heading?: boolean }
+const { heading = true } = Astro.props;
+---
+<section class:list={['contact', !heading && 'contact-compact']} id="contact" aria-label="联系空集" data-label-zh="联系空集" data-label-en="Contact NVLLSET">
+  <div class="wrap">
+    {heading && (
+      <header class="sec-head reveal">
+        <p class="eyebrow"><span lang="zh">联系我们</span><span lang="en">Contact</span></p>
+        <h2><span lang="zh">先问一次 AI，<br>看看它怎么说你。</span><span lang="en">What does AI say<br>about your brand?</span></h2>
+        <p class="lead"><span lang="zh">添加微信，免费获取品牌 AI 可见度诊断。</span><span lang="en">Message us on WeChat for a free AI visibility audit.</span></p>
+      </header>
+    )}
+    <div class="contact-card reveal">
+      <div class="contact-list">
+        <p class="cl-name">Terence <span lang="zh">创始人</span><span lang="en">Founder</span></p>
+        <a class="cl-row" href="tel:+8615359221961">
+          <span class="cl-k"><span lang="zh">电话</span><span lang="en">Phone</span></span>
+          <span class="cl-v">+86 153 5922 1961</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h3l2 5-2.6 2.6a16 16 0 0 0 5 5L16 13l5 2v3a3 3 0 0 1-3 3C11 21 3 13 3 6a3 3 0 0 1 3-3Z"/></svg>
+        </a>
+        <a class="cl-row" href="mailto:liiatu99@gmail.com">
+          <span class="cl-k"><span lang="zh">邮箱</span><span lang="en">Email</span></span>
+          <span class="cl-v">liiatu99@gmail.com</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3 6.5 9 7 9-7"/></svg>
+        </a>
+        <button class="cl-row" type="button" data-copy="15359221961" aria-controls="manual-copy">
+          <span class="cl-k"><span lang="zh">微信</span><span lang="en">WeChat</span></span>
+          <span class="cl-v"><span lang="zh">复制手机号搜索</span><span lang="en">Copy phone number</span></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2.5"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3h-7A2.5 2.5 0 0 0 3 5.5v8A2.5 2.5 0 0 0 5.5 16"/></svg>
+        </button>
+        <label id="manual-copy" hidden>
+          <span lang="zh">手动复制手机号</span><span lang="en">Copy manually</span>
+          <input type="text" readonly value="15359221961">
+        </label>
+        <a class="btn btn-primary cl-btn" href="mailto:liiatu99@gmail.com?subject=NVLLSET%20%E5%90%88%E4%BD%9C%E5%92%A8%E8%AF%A2"><span lang="zh">发送合作邮件</span><span lang="en">Email us</span></a>
+      </div>
+      <figure class="qr">
+        <a href="/assets/img/wechat-qr.jpg" data-view="image" data-label-zh="Terence 的微信二维码" data-label-en="Terence’s WeChat QR code">
+          <img src="/assets/img/wechat-qr.jpg" alt="Terence 微信二维码 · WeChat QR" width="671" height="671" loading={heading ? 'lazy' : 'eager'}>
+        </a>
+        <figcaption><span lang="zh">微信扫码添加 · 点击放大</span><span lang="en">Scan with WeChat · Enlarge</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,80 @@
+---
+import Base from '../../layouts/Base.astro';
+import CaseVideo from '../../components/CaseVideo.astro';
+import CaseImageButton from '../../components/CaseImageButton.astro';
+import CaseProof from '../../components/CaseProof.astro';
+import ContactBlock from '../../components/ContactBlock.astro';
+import { cases } from '../../data/cases.js';
+
+export function getStaticPaths() {
+  return cases.map((c, i) => ({ params: { slug: c.slug }, props: { c, next: cases[(i + 1) % cases.length] } }));
+}
+const { c, next } = Astro.props;
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: `${c.name.zh} 案例`,
+  description: c.lead.zh,
+  creator: { '@type': 'Organization', name: '空集科技 NVLLSET' },
+  ...(c.url ? { url: c.url } : {}),
+};
+---
+<Base title={`${c.name.zh} · 案例 · 空集科技 NVLLSET`} description={`${c.lead.zh} ${c.meta.zh}`} titleEn={`${c.name.en} · Work · NVLLSET`} descriptionEn={c.lead.en} active="work" jsonLd={[ld]}>
+
+  <section class="cs-hero dark">
+    <div class="wrap">
+      <a class="cs-back reveal" href="/#work"><span lang="zh">全部案例</span><span lang="en">All work</span></a>
+      <p class="kicker reveal">{c.tags.map((t, i) => <Fragment>{i > 0 && ' · '}<span lang="zh">{t.zh}</span><span lang="en">{t.en}</span></Fragment>)}</p>
+      <h1 class="page-title reveal"><span lang="zh">{c.name.zh}</span><span lang="en">{c.name.en}</span></h1>
+      <p class="cs-meta reveal">
+        <span lang="zh">{c.meta.zh}</span><span lang="en">{c.meta.en}</span>
+        {c.url && <Fragment><a href={c.url} target="_blank" rel="noopener"><span lang="zh">访问网站 ↗</span><span lang="en">Visit ↗</span></a></Fragment>}
+      </p>
+      <p class="page-lead reveal"><span lang="zh">{c.lead.zh}</span><span lang="en">{c.lead.en}</span></p>
+      <CaseVideo c={c} detail />
+      {c.note && <p class="cs-note reveal"><span lang="zh">{c.note.zh}</span><span lang="en">{c.note.en}</span></p>}
+      <CaseProof stats={c.proof} />
+    </div>
+  </section>
+
+  <section class="cs-body">
+    <div class="wrap narrow">
+      {c.sections.map((s) => (
+        <div class="cs-sec reveal">
+          <h2><span lang="zh">{s.h.zh}</span><span lang="en">{s.h.en}</span></h2>
+          <p><span lang="zh">{s.p.zh}</span><span lang="en">{s.p.en}</span></p>
+        </div>
+      ))}
+      <blockquote class="cs-quote reveal">
+        <p><span lang="zh">“{c.quote.zh}”</span><span lang="en">“{c.quote.en}”</span></p>
+        {c.quoteBy
+          ? <cite><span lang="zh">{c.quoteBy.zh}</span><span lang="en">{c.quoteBy.en}</span></cite>
+          : <cite>Terence · <span lang="zh">空集科技创始人</span><span lang="en">Founder, NVLLSET</span></cite>}
+      </blockquote>
+    </div>
+  </section>
+
+  {c.gallery.length > 0 && <section class="cs-gallery">
+    <div class="wrap">
+      <div class={`gallery g-${c.gallery.length}`}>
+        {c.gallery.map((g) => (
+          <CaseImageButton class="shot reveal" item={g}>
+            <img src={g.src} alt="" width={g.width} height={g.height} loading="lazy">
+            <span class="gallery-caption"><span lang="zh">{g.zh}</span><span lang="en">{g.en}</span></span>
+          </CaseImageButton>
+        ))}
+      </div>
+    </div>
+  </section>}
+
+  <section class="cs-next">
+    <div class="wrap">
+      <a class="next-card reveal" href={`/work/${next.slug}/`}>
+        <span class="nc-k"><span lang="zh">下一个案例</span><span lang="en">Next case</span></span>
+        <span class="nc-t"><span lang="zh">{next.name.zh}</span><span lang="en">{next.name.en}</span></span>
+      </a>
+    </div>
+  </section>
+
+  <ContactBlock />
+</Base>

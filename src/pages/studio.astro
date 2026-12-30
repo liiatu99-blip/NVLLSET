@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import '../studio/studio.css';
+---
+<Base title="今天想写点什么？ · 空集科技 NVLLSET" titleEn="What’s on your mind? · NVLLSET" active="studio" description="选好品牌和平台，说说这次想分享的事。" descriptionEn="Choose a brand and platform, then tell us what you want to share.">
+  <section class="page-hero page-hero-sm dark writing-head">
+    <div class="wrap">
+      <p class="eyebrow reveal"><span lang="zh">空集科技 · 推文创作</span><span lang="en">NVLLSET · Writing studio</span></p>
+      <h1 class="page-title reveal"><span lang="zh">今天想写点什么？</span><span lang="en">What’s on your mind?</span></h1>
+      <p class="page-lead reveal"><span lang="zh">选好品牌和平台，说说这次想分享的事。</span><span lang="en">Choose a brand and platform, then tell us what you want to share.</span></p>
+    </div>
+  </section>
+  <div class="writing"><div class="wrap" id="writing"><p role="status"><span lang="zh">正在连接…</span><span lang="en">Connecting…</span></p></div></div>
+  <script>
+    import '../studio/app.tsx';
+  </script>
+</Base>

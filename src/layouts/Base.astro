@@ -1,0 +1,177 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  titleEn?: string;
+  descriptionEn?: string;
+  active?: 'home' | 'geo' | 'work' | 'about' | 'contact' | 'studio' | 'account' | 'admin';
+  jsonLd?: object[];
+}
+const { title, description, titleEn = title, descriptionEn = description, active = 'home', jsonLd = [] } = Astro.props;
+import { services } from '../data/services.js';
+import { cases } from '../data/cases.js';
+import CasePreview from '../components/CasePreview.astro';
+
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: '空集科技',
+  alternateName: 'NVLLSET',
+  slogan: '空集，带来科技平权',
+  description: 'AI 应用服务：企业 GEO（生成式引擎优化）、AI 赋能、品牌官网与出海。立足厦门，优先服务本土企业。',
+  logo: '/assets/img/logo-source.webp',
+  areaServed: ['厦门', '福建', '中国'],
+  founder: { '@type': 'Person', name: 'Terence' },
+  contactPoint: {
+    '@type': 'ContactPoint',
+    name: 'Terence',
+    telephone: '+86-15359221961',
+    email: 'liiatu99@gmail.com',
+    contactType: 'customer service',
+    availableLanguage: ['zh-CN', 'en'],
+  },
+  knowsAbout: ['Generative Engine Optimization', 'AI Enablement', 'Brand Globalization', 'Web Design'],
+};
+
+const nav = [
+  { key: 'services', href: '/#services', zh: '服务', en: 'Services' },
+  { key: 'geo', href: '/geo/', zh: 'GEO', en: 'GEO' },
+  { key: 'work', href: '/#work', zh: '案例', en: 'Work' },
+  { key: 'studio', href: '/studio/', zh: '写推文', en: 'Write' },
+  { key: 'about', href: '/#about', zh: '关于', en: 'About' },
+  { key: 'contact', href: '/contact/', zh: '联系', en: 'Contact' },
+];
+---
+<!doctype html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050506">
+  <title data-zh={title} data-en={titleEn}>{title}</title>
+  <meta name="description" content={description} data-zh={description} data-en={descriptionEn}>
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:image" content="/assets/img/logo-source.webp">
+  <link rel="icon" href="/assets/img/logo-mark.svg" type="image/svg+xml">
+  <script is:inline>
+    (function () {
+      const root = document.documentElement;
+      root.classList.add('js');
+      let lang = new URLSearchParams(location.search).get('lang');
+      if (!['zh', 'en'].includes(lang)) {
+        try { lang = localStorage.getItem('nv-lang'); } catch {}
+      }
+      if (!['zh', 'en'].includes(lang)) lang = /^en\b/i.test(navigator.language) ? 'en' : 'zh';
+      root.dataset.lang = lang;
+      root.lang = lang === 'en' ? 'en' : 'zh-CN';
+      const title = document.querySelector('title');
+      const desc = document.querySelector('meta[name=description]');
+      title.textContent = title.dataset[lang];
+      desc.content = desc.dataset[lang];
+    })();
+  </script>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json" set:html={JSON.stringify(org)} />
+  {jsonLd.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
+</head>
+<body data-page={active}>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <mask id="nv-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <polygon points="0.7,100 26.7,100 105.3,0 79.3,0" fill="#000"/>
+    </mask>
+    <symbol id="nv-mark" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="39" fill="none" stroke="currentColor" stroke-width="9" mask="url(#nv-cut)"/>
+      <polygon points="14,92 26,92 92,8 80,8" fill="currentColor"/>
+    </symbol>
+  </defs>
+</svg>
+
+<a class="skip-link" href="#top"><span lang="zh">跳至正文</span><span lang="en">Skip to content</span></a>
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="NVLLSET 空集科技">
+      <svg class="brand-mark" aria-hidden="true"><use href="#nv-mark"/></svg>
+      <span class="brand-word">NVLLSET</span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="主导航" data-label-zh="主导航" data-label-en="Main navigation">
+      {nav.map((n) => (
+        <a href={n.href} data-section={n.key} aria-current={active === n.key ? (n.key === 'work' ? 'location' : 'page') : undefined}>
+          {n.zh === n.en ? n.zh : <Fragment><span lang="zh">{n.zh}</span><span lang="en">{n.en}</span></Fragment>}
+        </a>
+      ))}
+    </nav>
+    <div class="nav-right">
+      <button type="button" class="lang-toggle" id="langToggle" aria-label="Switch to English">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.7"/><ellipse cx="12" cy="12" rx="4.25" ry="9.7"/><path d="M2.5 12h19"/>
+        </svg>
+        <span class="lt-zh">中</span><span class="lt-sep">/</span><span class="lt-en">EN</span>
+      </button>
+      <button type="button" class="nav-burger" id="burger" aria-label="打开菜单" aria-controls="navLinks" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<main id="top" tabindex="-1">
+  <slot />
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-cols">
+      <div class="footer-brand">
+        <a class="brand" href="/">
+          <svg class="brand-mark" aria-hidden="true"><use href="#nv-mark"/></svg>
+          <span class="brand-word">NVLLSET</span>
+          <span class="footer-cn">空集科技</span>
+        </a>
+        <p class="footer-slogan"><span lang="zh">空集，带来科技平权。</span><span lang="en">Tech equity for all.</span></p>
+        <p class="footer-loc"><span lang="zh">立足厦门 · 优先服务本土企业</span><span lang="en">Based in Xiamen · Local businesses first</span></p>
+      </div>
+      <div>
+        <p class="footer-h"><span lang="zh">服务</span><span lang="en">Services</span></p>
+        <a href="/studio/"><span lang="zh">推文创作</span><span lang="en">Writing studio</span></a>
+        {services.map((v) => <a href={v.id === 'geo' ? v.more : `/#service-${v.id}`}><span lang="zh">{v.title.zh}</span><span lang="en">{v.title.en}</span></a>)}
+      </div>
+      <div>
+        <p class="footer-h"><span lang="zh">案例</span><span lang="en">Work</span></p>
+        {cases.map((c) => <a href={`/work/${c.slug}/`}><span lang="zh">{c.short.zh}</span><span lang="en">{c.short.en}</span></a>)}
+      </div>
+      <div>
+        <p class="footer-h"><span lang="zh">联系</span><span lang="en">Contact</span></p>
+        <a href="tel:+8615359221961">+86 153 5922 1961</a>
+        <a href="mailto:liiatu99@gmail.com">liiatu99@gmail.com</a>
+        <a href="/contact/"><span lang="zh">预约免费诊断</span><span lang="en">Free audit</span></a>
+      </div>
+    </div>
+    <div class="footer-copy">
+      <p>© {new Date().getFullYear()} <span lang="zh">空集科技 NVLLSET</span><span lang="en">NVLLSET. All rights reserved.</span></p>
+      <a href="#top"><span lang="zh">回到顶部</span><span lang="en">Back to top</span> ↑</a>
+    </div>
+  </div>
+</footer>
+
+{['home', 'work', 'geo'].includes(active) && <CasePreview />}
+<dialog class="viewer" id="viewer" aria-labelledby="viewerTitle">
+  <div class="viewer-bar">
+    <span id="viewerTitle"></span>
+    <button class="viewer-zoom" type="button" hidden aria-pressed="false">
+      <span lang="zh">放大</span><span lang="en">Zoom in</span>
+    </button>
+    <form method="dialog">
+      <button type="submit" class="viewer-close" aria-label="关闭" data-label-zh="关闭" data-label-en="Close" autofocus>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </form>
+  </div>
+  <div class="viewer-stage"></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script is:inline src="/assets/main.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

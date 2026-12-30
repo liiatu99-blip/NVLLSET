@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+---
+<Base title="联系我们 · 预约免费诊断 · 空集科技 NVLLSET" description="添加 Terence 微信或致电 153 5922 1961，免费获取一份品牌 AI 可见度诊断。空集科技立足厦门，优先服务本土企业。" titleEn="Contact · Book a free audit · NVLLSET" descriptionEn="Reach Terence by WeChat, phone or email for a free brand visibility audit. Based in Xiamen." active="contact">
+
+  <section class="page-hero dark page-hero-sm">
+    <div class="wrap">
+      <p class="eyebrow reveal"><span lang="zh">联系我们</span><span lang="en">Contact</span></p>
+      <h1 class="page-title reveal"><span lang="zh">聊聊你的品牌。</span><span lang="en">Tell us about your brand.</span></h1>
+      <p class="page-lead reveal"><span lang="zh">发来品牌名和客户最常问的三个问题，我们免费帮你看看 AI 如何介绍你的企业。厦门本地也可以预约面谈。</span><span lang="en">Send your brand name and three common customer questions for a free audit of how AI describes your business. In Xiamen, we can also meet in person.</span></p>
+    </div>
+  </section>
+
+  <ContactBlock heading={false} />
+
+  <section class="audit-steps">
+    <div class="wrap">
+      <ol class="steps steps-3">
+        <li class="reveal"><span class="st-n">1</span><h2 class="step-title"><span lang="zh">添加微信</span><span lang="en">Add us</span></h2><p><span lang="zh">扫码或电话联系 Terence。</span><span lang="en">Scan the QR code or call Terence.</span></p></li>
+        <li class="reveal"><span class="st-n">2</span><h2 class="step-title"><span lang="zh">告诉我们 3 个问题</span><span lang="en">Send 3 questions</span></h2><p><span lang="zh">说说你的品牌和客户最关心的三个问题。</span><span lang="en">Your brand and three questions customers ask AI.</span></p></li>
+        <li class="reveal"><span class="st-n">3</span><h2 class="step-title"><span lang="zh">收到诊断报告</span><span lang="en">Get the report</span></h2><p><span lang="zh">我们会发回各平台的实测截图和改进建议。</span><span lang="en">Screenshots from each platform plus advice. No obligation.</span></p></li>
+      </ol>
+    </div>
+  </section>
+
+</Base>

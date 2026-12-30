@@ -1,0 +1,399 @@
+.writing-head .wrap,
+.writing .wrap {
+  --wrap: 900px;
+}
+.writing-head.page-hero {
+  padding-block: calc(var(--nav-h) + clamp(48px, 5vw, 80px)) clamp(80px, 7vw, 120px);
+}
+.writing-head .page-title {
+  font-size: var(--fs-h2);
+}
+.writing-head .page-lead {
+  margin-top: 16px;
+}
+.writing {
+  background: var(--bg-alt);
+  padding-bottom: clamp(40px, 6vw, 86px);
+  min-height: 52vh;
+}
+.writing #writing {
+  position: relative;
+  top: -42px;
+  margin-bottom: -42px;
+  display: grid;
+  gap: 18px;
+}
+.writing #writing:has(> .sign) {
+  --wrap: 540px;
+}
+.writing .flow,
+.writing .sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+.writing .sheet,
+.writing .toolbar {
+  background: var(--bg);
+  border-radius: var(--r-xl);
+  padding: clamp(24px, 4vw, 48px);
+  box-shadow: 0 20px 54px -28px #242b461c;
+  scroll-margin-top: 18px;
+}
+.writing .sign {
+  width: 100%;
+  max-width: 540px;
+  margin: auto;
+}
+.writing .sheet .sign {
+  box-shadow: none;
+  padding: 0;
+}
+.writing h2 {
+  font-size: clamp(22px, 2.5vw, 30px);
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.writing .sheet p,
+.writing small,
+.writing .toolbar {
+  font-size: var(--fs-small);
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+.writing .bar,
+.writing .inline,
+.writing .actions,
+.writing .toolbar,
+.writing .record,
+.writing .switches,
+.writing .phone {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+.writing .bar,
+.writing .toolbar,
+.writing .record {
+  justify-content: space-between;
+}
+.writing .bar,
+.writing .toolbar,
+.writing .actions {
+  flex-wrap: wrap;
+}
+.writing .toolbar {
+  padding: 18px 28px;
+  border-radius: var(--r-lg);
+  gap: 6px 20px;
+}
+.writing .toolbar b {
+  color: var(--ink);
+  font-weight: 600;
+  margin-right: 12px;
+}
+.writing .toolbar a,
+.writing .toolbar button,
+.writing .link,
+.writing .upload {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.writing .switches {
+  gap: 4px;
+  padding: 4px;
+  border-radius: 32px;
+  background: var(--bg-alt);
+}
+.writing .switches button {
+  flex: 1;
+  min-height: 40px;
+  font-size: 15px;
+  color: var(--ink-2);
+  border-radius: 26px;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.writing .switches button[aria-pressed='true'] {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 1px 5px #16161718;
+}
+.writing .fields {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.writing .two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.writing label {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--ink-2);
+  font-size: var(--fs-small);
+  font-weight: 500;
+}
+.writing input,
+.writing select,
+.writing textarea,
+.writing .phone {
+  font: 400 16px/1.5 var(--font);
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  min-width: 0;
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 14px;
+  color: var(--ink);
+  background: white;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.writing textarea {
+  resize: vertical;
+  line-height: 1.75;
+}
+.writing input::placeholder,
+.writing textarea::placeholder {
+  color: #808087;
+}
+.writing :is(input, textarea, select):focus,
+.writing .phone:focus-within {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px #0068d61a;
+}
+.writing .phone {
+  padding-block: 0;
+  gap: 10px;
+}
+.writing .phone span {
+  padding-right: 12px;
+  border-right: 1px solid var(--line);
+}
+.writing .phone input {
+  padding-inline: 0;
+  border: none;
+  box-shadow: none;
+  min-height: 46px;
+}
+.writing .upload {
+  position: relative;
+  overflow: hidden;
+  justify-content: center;
+  color: var(--accent);
+  cursor: pointer;
+}
+.writing .upload input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.writing .upload:focus-within {
+  outline: 2px solid var(--accent);
+}
+.writing .guide {
+  background: var(--bg-alt);
+  padding: 18px 22px;
+  border-radius: var(--r-lg);
+}
+.writing .guide .inline {
+  margin-top: 10px;
+}
+.writing .prose {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.85;
+}
+.writing .profiles {
+  padding-inline: 4px;
+}
+.writing .profiles select {
+  max-width: min(320px, 50%);
+}
+.writing .record {
+  text-align: left;
+  width: 100%;
+  font-size: 16px;
+  border-top: 1px solid #e8e8ed;
+  padding-top: 18px;
+  overflow-wrap: anywhere;
+}
+.writing .record small {
+  display: block;
+  margin-top: 3px;
+  font-size: 13px;
+  flex: none;
+}
+.writing button.record:hover,
+.writing .link:hover,
+.writing .toolbar a:hover {
+  color: var(--accent-hover);
+}
+.writing button:disabled {
+  cursor: not-allowed;
+  opacity: 0.52;
+}
+.writing .demo,
+.writing .issue {
+  line-height: 1.6;
+  font-size: 14px;
+  padding: 12px 18px;
+  background: #fff;
+  border-radius: var(--r-md);
+  color: var(--ink-2);
+}
+.writing .sheet .issue,
+.writing .issue {
+  background: #fff1ef;
+  color: #9f3323;
+}
+.writing .progress::before {
+  content: '';
+  display: block;
+  height: 3px;
+  border-radius: 4px;
+  background: var(--grad);
+  margin-bottom: 16px;
+}
+.writing .bar:empty {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .writing .rise {
+    animation: write-in 0.32s var(--ease) both;
+  }
+  .writing .progress::before {
+    animation: write-progress 1.8s ease-in-out infinite alternate;
+    transform-origin: left;
+  }
+  @keyframes write-in {
+    from {
+      opacity: 0.35;
+      transform: translateY(7px);
+    }
+  }
+  @keyframes write-progress {
+    from {
+      transform: scaleX(0.22);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+}
+@media (max-width: 680px) {
+  .writing .fields {
+    grid-template-columns: 1fr;
+  }
+  .writing .two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .writing .sheet,
+  .writing .toolbar {
+    padding: 20px;
+  }
+  .writing .sheet {
+    gap: 16px;
+  }
+  .writing .toolbar {
+    padding-block: 14px;
+  }
+  .writing .guide {
+    padding: 14px;
+  }
+  .writing .inline,
+  .writing .bar {
+    gap: 10px;
+  }
+  .writing .bar .btn {
+    width: 100%;
+  }
+  .writing .profiles select {
+    width: 100%;
+    max-width: none;
+  }
+  .writing .actions {
+    gap: 8px 14px;
+  }
+  .writing .two select {
+    padding-inline: 8px;
+  }
+  .writing .record {
+    font-size: 15px;
+  }
+  .writing .record small {
+    font-size: 12px;
+  }
+  .writing .sheet .bar h2 {
+    font-size: 20px;
+  }
+  .writing .demo {
+    font-size: 13px;
+  }
+}
+.writing .turns {
+  max-height: 260px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.writing .turns .ask {
+  margin: 10px 0 10px auto;
+  background: #e2effe;
+  color: #164375;
+  padding: 9px 14px;
+  max-width: 85%;
+  width: fit-content;
+  border-radius: 16px 16px 4px 16px;
+}
+.writing .turns p {
+  overflow-wrap: anywhere;
+}
+
+/* Safari otherwise gives menu lists a native height smaller than the input beside them. */
+.writing select,
+.writing .two select {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 48px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23606167' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-position: right 10px center;
+  background-repeat: no-repeat;
+  padding-right: 32px;
+  text-overflow: ellipsis;
+}
+body:is([data-page='studio'], [data-page='account'], [data-page='admin']) .nav {
+  background: #0e0e0f;
+}
+@media (max-width: 390px) {
+  .writing .fields.two {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  }
+  .writing .two select {
+    padding-left: 8px;
+    padding-right: 22px;
+    background-position: right 5px center;
+  }
+}
+@media (forced-colors: active) {
+  .writing select,
+  .writing .two select {
+    appearance: auto;
+    background-image: none;
+  }
+}

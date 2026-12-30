@@ -1,0 +1,26 @@
+---
+interface Props { group: any; headingLevel?: 'h2' | 'h3' }
+const { group, headingLevel = 'h2' } = Astro.props;
+const H = headingLevel;
+---
+<div class="plan-group" id={group.id}>
+  <header class="pg-head reveal">
+    <H class="pg-title"><span lang="zh">{group.title.zh}</span><span lang="en">{group.title.en}</span></H>
+    <p class="pg-sub"><span lang="zh">{group.sub.zh}</span><span lang="en">{group.sub.en}</span></p>
+  </header>
+  <div class="plans">
+    {group.plans.map((p) => (
+      <article class={`plan reveal${p.featured ? ' plan-featured' : ''}`}>
+        {p.featured && <p class="plan-badge"><span lang="zh">推荐</span><span lang="en">Popular</span></p>}
+        <h4 class="plan-name"><span lang="zh">{p.name.zh}</span><span lang="en">{p.name.en}</span></h4>
+        <p class="plan-price"><span class="cur">¥</span>{p.price}<span class="unit"><span lang="zh">{p.unit.zh}</span><span lang="en">{p.unit.en}</span></span></p>
+        <p class="plan-for"><span lang="zh">{p.for.zh}</span><span lang="en">{p.for.en}</span></p>
+        <ul class="plan-items">
+          {p.items.map((i) => <li><span lang="zh">{i.zh}</span><span lang="en">{i.en}</span></li>)}
+        </ul>
+        {p.ref && <a class="plan-ref more" href={p.refHref}><span lang="zh">{p.ref.zh}</span><span lang="en">{p.ref.en}</span></a>}
+      </article>
+    ))}
+  </div>
+  {group.note && <p class="pg-note"><span lang="zh">{group.note.zh}</span><span lang="en">{group.note.en}</span></p>}
+</div>

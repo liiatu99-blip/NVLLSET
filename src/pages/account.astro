@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import '../studio/studio.css';
+---
+<Base title="我的账户 · 空集科技 NVLLSET" titleEn="My account · NVLLSET" active="account" description="查看创作次数、充值订单和使用记录。" descriptionEn="Check your balance, purchases and writing activity.">
+  <section class="page-hero page-hero-sm dark writing-head">
+    <div class="wrap">
+      <p class="eyebrow reveal"><span lang="zh">空集科技 · 推文创作</span><span lang="en">NVLLSET · Writing studio</span></p>
+      <h1 class="page-title reveal"><span lang="zh">我的账户</span><span lang="en">My account</span></h1>
+      <p class="page-lead reveal"><span lang="zh">查看创作次数、充值订单和使用记录。</span><span lang="en">Check your balance, purchases and writing activity.</span></p>
+    </div>
+  </section>
+  <div class="writing"><div class="wrap" id="writing"><p role="status"><span lang="zh">正在连接…</span><span lang="en">Connecting…</span></p></div></div>
+  <script>
+    import '../studio/app.tsx';
+  </script>
+</Base>

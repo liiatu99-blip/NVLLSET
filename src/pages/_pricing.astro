@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+import PlanGroup from '../components/PlanGroup.astro';
+import { pricing } from '../data/pricing.js';
+---
+<Base title="价格 · 空集科技 NVLLSET" description="空集科技全部服务明码标价：企业 GEO 起步版 ¥2,980/月，品牌官网 ¥9,800 起，AI 知识库 ¥19,800 起。" active="pricing">
+
+  <section class="page-hero dark page-hero-sm">
+    <div class="wrap">
+      <p class="eyebrow reveal"><span lang="zh">价格</span><span lang="en">Pricing</span></p>
+      <h1 class="page-title reveal"><span lang="zh">明码标价，<br>也是一种平权。</span><span lang="en">Public prices<br>are part of equity.</span></h1>
+      <p class="page-lead reveal"><span lang="zh">打破信息壁垒，从价格开始。每个方案写清楚做什么、多少钱，不用先打电话问报价。</span><span lang="en">Breaking information barriers starts with price. Every plan says what it includes and what it costs.</span></p>
+      <nav class="jump reveal" aria-label="Pricing sections">
+        {pricing.map((g) => <a href={`#${g.id}`}><span lang="zh">{g.title.zh}</span><span lang="en">{g.title.en}</span></a>)}
+      </nav>
+    </div>
+  </section>
+
+  <section class="pricing-sec">
+    <div class="wrap">
+      <div class="free-audit reveal">
+        <div>
+          <p class="fa-k"><span lang="zh">免费</span><span lang="en">Free</span></p>
+          <h2><span lang="zh">AI 可见度诊断</span><span lang="en">AI visibility audit</span></h2>
+          <p><span lang="zh">告诉我们品牌名和 3 个客户最常问的问题，我们在主流 AI 平台实测并发你截图报告。</span><span lang="en">Send your brand and three common customer questions; we test them on major AI platforms and send screenshots.</span></p>
+        </div>
+        <a class="btn btn-primary" href="/contact/"><span lang="zh">预约诊断</span><span lang="en">Book now</span></a>
+      </div>
+      {pricing.map((g) => <PlanGroup group={g} />)}
+      <div class="price-notes reveal">
+        <h3><span lang="zh">说明</span><span lang="en">Notes</span></h3>
+        <ul>
+          <li><span lang="zh">“起”表示基础配置的价格，最终以需求确认后的书面报价为准。</span><span lang="en">“From” prices are for the base scope; the final quote follows a confirmed brief.</span></li>
+          <li><span lang="zh">厦门本地企业可上门沟通与面授；其他城市远程服务。</span><span lang="en">Xiamen clients can meet in person; other cities are served remotely.</span></li>
+          <li><span lang="zh">多项服务组合合作，可另行商议打包价格。</span><span lang="en">Bundles of several services can be quoted together.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <ContactBlock />
+</Base>

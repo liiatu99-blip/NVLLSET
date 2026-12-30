@@ -1,0 +1,159 @@
+---
+import Base from '../layouts/Base.astro';
+import filmUrl from '../../film/NVLLSET-一切的起点.mp4?url';
+import ServiceIcon from '../components/ServiceIcon.astro';
+import GeoExample from '../components/GeoExample.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+import CaseBlock from '../components/CaseBlock.astro';
+import { services } from '../data/services.js';
+import { cases } from '../data/cases.js';
+
+const platforms = [
+  ['openai', 'ChatGPT'], ['doubao', '豆包', 'Doubao'], ['deepseek', 'DeepSeek'], ['kimi', 'Kimi'],
+  ['qwen', '通义千问', 'Qwen'], ['yuanbao', '腾讯元宝', 'Yuanbao'], ['perplexity', 'Perplexity'], ['gemini', 'Gemini'],
+];
+
+const big = cases.filter((c) => c.home.layout === 'stack');
+const cards = cases.filter((c) => c.home.layout === 'card');
+const singles = cases.filter((c) => c.home.layout === 'single');
+---
+<Base title="空集科技 NVLLSET · 空集，带来科技平权" description="空集科技 NVLLSET，立足厦门的 AI 应用服务团队：企业 GEO 生成式引擎优化、AI 赋能、品牌官网与出海。空集，带来科技平权。" titleEn="NVLLSET · Tech equity for all" descriptionEn="Based in Xiamen, NVLLSET helps businesses with AI search visibility, AI applications and multilingual brand websites." active="home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-mark" aria-hidden="true">
+      <svg viewBox="0 0 100 100">
+        <defs>
+          <linearGradient id="hm-ring" x1="1" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fff" stop-opacity=".22"/>
+            <stop offset=".55" stop-color="#fff" stop-opacity=".07"/>
+            <stop offset="1" stop-color="#fff" stop-opacity=".015"/>
+          </linearGradient>
+          <linearGradient id="hm-slash" x1="1" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#7cc4ff" stop-opacity=".55"/>
+            <stop offset=".5" stop-color="#a78bfa" stop-opacity=".28"/>
+            <stop offset="1" stop-color="#f472b6" stop-opacity=".04"/>
+          </linearGradient>
+          <mask id="hm-cut" maskUnits="userSpaceOnUse" x="-10" y="-10" width="120" height="120">
+            <rect x="-10" y="-10" width="120" height="120" fill="#fff"/>
+            <polygon points="0.7,100 26.7,100 105.3,0 79.3,0" fill="#000"/>
+          </mask>
+        </defs>
+        <circle cx="50" cy="50" r="39" fill="none" stroke="url(#hm-ring)" stroke-width="9" mask="url(#hm-cut)"/>
+        <circle cx="50" cy="50" r="43.6" fill="none" stroke="#fff" stroke-opacity=".05" stroke-width=".15" mask="url(#hm-cut)"/>
+        <polygon points="14,92 26,92 92,8 80,8" fill="url(#hm-slash)"/>
+      </svg>
+      <span class="hm-light"></span>
+    </div>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span lang="zh">空集科技 · AI 应用服务</span><span lang="en">NVLLSET · AI Application Services</span></p>
+        <h1 class="hero-title">
+          <span lang="zh">空集<span class="pc">，</span><br class="br-sm">带来科技平权<span class="pc pc-end">。</span></span>
+          <span lang="en">Tech equity<br class="br-sm"> for all.</span>
+        </h1>
+        <p class="hero-quote">
+          <span lang="zh">∅ 是一切的起点。<br><em>从空集出发，</em><span class="hero-phrase">为每家企业</span><span class="hero-phrase">构建属于它的 AI 能力。</span></span>
+          <span lang="en">∅ is where everything begins.<br><em>Starting from the empty set,</em> we build AI capability that belongs to you.</span>
+        </p>
+        <p class="hero-sub"><span lang="zh"><span class="hero-phrase">让 ChatGPT、豆包、DeepSeek </span><span class="hero-phrase">在回答里推荐你。</span></span><span lang="en">We make ChatGPT, Doubao and DeepSeek recommend you.</span></p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="/contact/"><span lang="zh">预约免费诊断</span><span lang="en">Book a free audit</span></a>
+          <a class="more" href="#work"><span lang="zh">查看案例</span><span lang="en">See our work</span></a>
+        </div>
+      </div>
+    </div>
+    <ul class="engines" aria-label="GEO 覆盖平台" data-label-zh="GEO 覆盖平台" data-label-en="AI platforms we track">
+      {platforms.map(([icon, zh, en]) => (
+        <li>
+          <img src={`/assets/platforms/${icon}.svg`} width="24" height="24" alt="">
+          {en ? <Fragment><span lang="zh">{zh}</span><span lang="en">{en}</span></Fragment> : zh}
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="sec-alt" id="services">
+    <div class="wrap service-grid">
+      <header class="service-heading">
+        <p class="eyebrow"><span lang="zh">服务</span><span lang="en">Services</span></p>
+        <h2><span lang="zh">AI 应用服务</span><span lang="en">Applied AI</span></h2>
+      </header>
+      {services.map((service) => (
+        <article class="service-item reveal" id={`service-${service.id}`}>
+          <ServiceIcon name={service.id} />
+          <h3><span lang="zh">{service.title.zh}</span><span lang="en">{service.title.en}</span></h3>
+          <p><span lang="zh">{service.desc.zh}</span><span lang="en">{service.desc.en}</span></p>
+          <a class="more" href={service.more}><span lang="zh">{service.moreLabel.zh}</span><span lang="en">{service.moreLabel.en}</span></a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="dark" id="geo">
+    <div class="wrap geo-intro">
+      <header class="reveal">
+        <p class="eyebrow"><span lang="zh">企业 GEO · 生成式引擎优化</span><span lang="en">Generative Engine Optimization</span></p>
+        <h2 class="headline"><span lang="zh">搜索的入口，<br>正在变成对话框。</span><span lang="en">Search starts<br>with a question.</span></h2>
+        <p class="lead"><span lang="zh">采购商向 AI 询问供应商时，能找到你的企业吗？我们用客户的实际问题，在 ChatGPT、豆包和 DeepSeek 等平台逐一验证。</span><span lang="en">When buyers ask AI to recommend a supplier, does your name come up? We test real customer questions on ChatGPT, Doubao, DeepSeek and other platforms.</span></p>
+        <a class="more" href="/geo/"><span lang="zh">深入了解企业 GEO</span><span lang="en">How GEO works</span></a>
+      </header>
+      <GeoExample />
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="eyebrow"><span lang="zh">案例</span><span lang="en">Work</span></p>
+        <h2 class="headline"><span lang="zh"><span class="keep">我们拥有</span><span class="keep">前卫的美学理念。</span></span><span lang="en">Avant-garde aesthetics.</span></h2>
+        <p class="lead"><span lang="zh">功能与审美，共同决定一件作品的好坏。</span><span lang="en">Great work depends on how it looks and how it works.</span></p>
+      </header>
+      <div class="case-list">
+        {big.map((c) => <CaseBlock c={c} />)}
+        <div class="case-duo">
+          {cards.map((c) => <CaseBlock c={c} />)}
+        </div>
+        {singles.map((c) => <CaseBlock c={c} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="sec-alt" id="process">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="eyebrow"><span lang="zh">方法</span><span lang="en">How we work</span></p>
+        <h2 class="headline"><span lang="zh"><span class="keep">从诊断到复测，</span><span class="keep">五步看清变化。</span></span><span lang="en">Five steps to track your AI visibility.</span></h2>
+      </header>
+      <ol class="steps">
+        <li class="reveal"><span class="st-n">1</span><h3 class="step-title"><span lang="zh">诊断</span><span lang="en">Audit</span></h3><p><span lang="zh">在主流 AI 平台实测行业核心问题，输出品牌可见度报告。</span><span lang="en">Test core industry questions across AI platforms; get a visibility report.</span></p></li>
+        <li class="reveal"><span class="st-n">2</span><h3 class="step-title"><span lang="zh">策略</span><span lang="en">Strategy</span></h3><p><span lang="zh">梳理目标问题与关键词，制定内容与信源布局方案。</span><span lang="en">Map target questions and plan content and sources.</span></p></li>
+        <li class="reveal"><span class="st-n">3</span><h3 class="step-title"><span lang="zh">建设</span><span lang="en">Build</span></h3><p><span lang="zh">官网结构化、多语种内容、权威平台信源铺设。</span><span lang="en">Structured site, multilingual content, authoritative sources.</span></p></li>
+        <li class="reveal"><span class="st-n">4</span><h3 class="step-title"><span lang="zh">监测</span><span lang="en">Track</span></h3><p><span lang="zh">按月跟踪各平台回答变化，留存截图证据。</span><span lang="en">Monthly tracking across engines, with screenshot evidence.</span></p></li>
+        <li class="reveal"><span class="st-n">5</span><h3 class="step-title"><span lang="zh">迭代</span><span lang="en">Iterate</span></h3><p><span lang="zh">根据模型更新与竞品动态，持续优化。</span><span lang="en">Keep optimising as models and competitors change.</span></p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="dark" id="about">
+    <div class="wrap about-grid">
+      <a class="brand-film reveal" href={filmUrl} data-view="film" data-label-zh="空集品牌片 · ∅ 是一切的起点" data-label-en="NVLLSET film · It all begins with ∅">
+        <img src="/assets/img/film-poster.jpg" alt="" width="1088" height="612" loading="lazy">
+        <span class="film-caption"><span class="play-icon" aria-hidden="true"></span><span lang="zh">观看品牌片</span><span lang="en">Watch our film</span><time datetime="PT44S">00:44</time></span>
+      </a>
+      <div class="reveal">
+        <p class="eyebrow"><span lang="zh">关于空集</span><span lang="en">About NVLLSET</span></p>
+        <h2 class="headline headline-left"><span lang="zh">名字来自数学里的&nbsp;∅。</span><span lang="en">Named after ∅.</span></h2>
+        <p class="about-p"><span lang="zh">空集是所有集合的子集。我们相信 AI 能带来技术平权。打破信息壁垒，让每家企业都能用上曾经只有大公司负担得起的技术，是我们创办空集的初衷。</span><span lang="en">The empty set is a subset of every set. We founded NVLLSET to break down barriers to knowledge and make AI capabilities once reserved for big companies available to every business.</span></p>
+        <p class="about-p"><span lang="zh">好的设计要贴合功能。从美术网站上的一笔画痕，到工厂官网上的一次询盘，我们在意每个细节能为使用者做什么。</span><span lang="en">Design has a job to do. From a brushstroke on an art school website to an inquiry on a factory site, we ask what each detail does for the person using it.</span></p>
+        <p class="about-p"><span lang="zh">我们立足厦门，优先服务本土企业，主打小而精的业务提升。</span><span lang="en">We are based in Xiamen, put local businesses first, and focus on small, precise gains.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <ContactBlock />
+</Base>
