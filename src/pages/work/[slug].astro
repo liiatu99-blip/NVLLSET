@@ -5,6 +5,7 @@ import CaseImageButton from '../../components/CaseImageButton.astro';
 import CaseProof from '../../components/CaseProof.astro';
 import ContactBlock from '../../components/ContactBlock.astro';
 import { cases } from '../../data/cases.js';
+import { organization } from '../../data/organization.js';
 
 export function getStaticPaths() {
   return cases.map((c, i) => ({ params: { slug: c.slug }, props: { c, next: cases[(i + 1) % cases.length] } }));
@@ -15,7 +16,7 @@ const ld = {
   '@type': 'CreativeWork',
   name: `${c.name.zh} 案例`,
   description: c.lead.zh,
-  creator: { '@type': 'Organization', name: '空集科技 NVLLSET' },
+  creator: organization,
   ...(c.url ? { url: c.url } : {}),
 };
 ---

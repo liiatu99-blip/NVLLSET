@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import GeoExample from '../components/GeoExample.astro';
 import ContactBlock from '../components/ContactBlock.astro';
+import { organization } from '../data/organization.js';
 
 const faq = [
   {
@@ -34,7 +35,7 @@ const serviceLd = {
   '@context': 'https://schema.org',
   '@type': 'Service',
   name: '企业 GEO 生成式引擎优化',
-  provider: { '@type': 'Organization', name: '空集科技 NVLLSET' },
+  provider: organization,
   areaServed: '中国',
 };
 ---

@@ -10,13 +10,12 @@ interface Props {
 const { title, description, titleEn = title, descriptionEn = description, active = 'home', jsonLd = [] } = Astro.props;
 import { services } from '../data/services.js';
 import { cases } from '../data/cases.js';
+import { organization } from '../data/organization.js';
 import CasePreview from '../components/CasePreview.astro';
 
 const org = {
   '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: '空集科技',
-  alternateName: 'NVLLSET',
+  ...organization,
   slogan: '空集，带来科技平权',
   description: 'AI 应用服务：企业 GEO（生成式引擎优化）、AI 赋能、品牌官网与出海。立足厦门，优先服务本土企业。',
   logo: '/assets/img/logo-source.webp',
@@ -149,7 +148,7 @@ const nav = [
       </div>
     </div>
     <div class="footer-copy">
-      <p>© {new Date().getFullYear()} <span lang="zh">空集科技 NVLLSET</span><span lang="en">NVLLSET. All rights reserved.</span></p>
+      <p>© {new Date().getFullYear()} <span lang="zh">{organization.legalName}</span><span lang="en">NVLLSET. All rights reserved.</span></p>
       <a href="#top"><span lang="zh">回到顶部</span><span lang="en">Back to top</span> ↑</a>
     </div>
   </div>
