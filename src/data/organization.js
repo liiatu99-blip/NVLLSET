@@ -3,5 +3,5 @@ export const organization = {
   '@id': '/#organization',
   name: '空集科技',
   alternateName: 'NVLLSET',
-  legalName: '厦门空集人工智能应用科技有限公司',
+  legalName: '厦门空集衍象人工智能科技有限公司',
 };
