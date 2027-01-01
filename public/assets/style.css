@@ -544,6 +544,9 @@ body[data-page="contact"] .contact-card { position: relative; top: -46px; margin
   .footer-h { margin-bottom: 4px; }
   .footer a { min-height: 44px; }
 }
+@media (max-width: 350px) {
+  html[data-lang="zh"] .footer-copy { flex-wrap: wrap; row-gap: 0; }
+}
 
 /* =========================================================
    SUB-PAGE HERO
